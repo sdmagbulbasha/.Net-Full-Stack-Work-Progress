@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Information</title>
+
+    <style>
+
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        
+        p {
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f0fe;
+            padding: 25px;
+        }
+
+        
+        #main-heading {
+            background-color: #3949ab;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        .highlight {
+            color: #e65100;
+            font-weight: bold;
+        }
+
+        
+        h1, h2 {
+            font-family: Arial, sans-serif;
+        }
+
+        
+        div p {
+            font-size: 17px;
+        }
+
+        
+        div > p {
+            border-left: 4px solid #2196f3;
+            padding-left: 10px;
+        }
+
+        
+        h2 + p {
+            color: #8e44ad;
+            font-weight: bold;
+        }
+
+       
+        h2 ~ p {
+            letter-spacing: 0.5px;
+        }
+
+        
+        .course-list {
+            background-color: #e1f5fe;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .course-list li {
+            padding: 8px;
+        }
+
+        
+        input[type="text"] {
+            border: 2px solid #2196f3;
+            background-color: #f1f8ff;
+        }
+
+        input[type="email"] {
+            border: 2px solid #4caf50;
+            background-color: #f1fff2;
+        }
+
+        
+
+        button:hover {
+            background-color: #1b5e20;
+            cursor: pointer;
+        }
+
+        a:hover {
+            color: orange;
+            text-decoration: underline;
+        }
+
+        input:focus {
+            outline: 2px solid #2196f3;
+        }
+
+        .course-list li:first-child {
+            color: green;
+            font-weight: bold;
+        }
+
+        .course-list li:last-child {
+            color: purple;
+            font-weight: bold;
+        }
+
+        .course-list li:nth-child(even) {
+            background-color: #fff3e0;
+        }
+
+        .course-list li:nth-child(3) {
+            color: red;
+        }
+
+        /* Registration Form */
+        .registration-form {
+            margin-top: 20px;
+        }
+
+        .registration-form input {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 5px;
+        }
+
+        
+        button {
+            background-color: #2874a6;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+       
+
+        .description::first-letter {
+            font-size: 40px;
+            color: orange;
+            font-weight: bold;
+        }
+
+        .description::first-line {
+            color: darkblue;
+            font-weight: bold;
+        }
+
+        .course-heading::before {
+            content: "📘 ";
+        }
+
+        .course-heading::after {
+            content: " 🏅";
+        }
+
+        
+        .student-details {
+            background-color: #e8f5e9;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .student-details p {
+            color: darkgreen;
+        }
+
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: gray;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1 id="main-heading">COURSE INFORMATION</h1>
+
+    <div class="container">
+
+        <h2 class="course-heading">About Our Courses</h2>
+
+        <p class="description">
+            Welcome to our technical learning platform.
+            We provide practical training to help students
+            improve their programming and development skills.
+        </p>
+
+        <p>
+            Our courses focus on practical knowledge,
+            real-time projects and career development.
+        </p>
+
+        <p class="highlight">
+            Learn new skills and build your future!
+        </p>
+
+        <h2 class="course-heading">Available Courses</h2>
+
+        <div class="course-list">
+            <ul>
+                <li>HTML and CSS</li>
+                <li>Java Programming</li>
+                <li>Python Programming</li>
+                <li>JavaScript</li>
+                <li>.NET Full Stack Development</li>
+            </ul>
+        </div>
+
+        <h2 class="course-heading">Student Details</h2>
+
+        <div class="student-details">
+            <p>Name: Sd. Magbul Basha</p>
+            <p>Department: Information Technology</p>
+            <p>Qualification: B.Tech</p>
+            <p>Year: Final Year</p>
+        </div>
+
+        <h2 class="course-heading">Course Registration</h2>
+
+        <div class="registration-form">
+            <form>
+
+                <input type="text" placeholder="Enter Student Name">
+
+                <input type="email" placeholder="Enter Email Address">
+
+                <input type="text" placeholder="Enter Course Name">
+
+                <button type="submit">Register Now</button>
+
+            </form>
+        </div>
+
+        <footer>
+            <p>Course Information Page | HTML and CSS</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
