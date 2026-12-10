@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Search Filter</title>
+
+    <style>
+        input {
+            margin: 40px;
+            padding: 12px;
+            border-radius: 50px;
+            border: 3px solid black;
+            width: 250px;
+        }
+
+        ol {
+            margin-left: 40px;
+        }
+
+        li {
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <center>
+        <input type="search"
+               placeholder="Search any skill"
+               id="input">
+    </center>
+
+    <ol>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>AngularJS</li>
+        <li>C#</li>
+        <li>.NET</li>
+    </ol>
+
+    <script>
+
+        let inputBox = document.querySelector("#input");
+
+        let rows = document.querySelectorAll("li");
+
+        inputBox.addEventListener("input", () => {
+
+            let inputText = inputBox.value.toLowerCase();
+
+            rows.forEach((row) => {
+
+                let textContent = row.textContent.toLowerCase();
+
+                let result = textContent.includes(inputText);
+
+                row.style.display = result ? "" : "none";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
