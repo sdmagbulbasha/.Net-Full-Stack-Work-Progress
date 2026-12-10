@@ -1,0 +1,154 @@
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Registration and Login Container */
+
+.container {
+    background-color: white;
+
+    width: 380px;
+    max-width: 90%;
+
+    padding: 35px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+    text-align: center;
+}
+
+.container h1 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.container p {
+    margin: 15px 0;
+    color: #555;
+}
+
+
+/* Input Fields */
+
+input {
+    width: 100%;
+
+    padding: 13px;
+    margin: 10px 0;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+
+    box-shadow: 0 0 5px #93c5fd;
+}
+
+
+/* Buttons */
+
+button {
+    width: 100%;
+
+    padding: 13px;
+    margin-top: 15px;
+
+    background-color: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1e40af;
+}
+
+
+/* Links */
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* Home Page */
+
+.home-container {
+    width: 450px;
+    padding: 40px;
+}
+
+.home-container h1 {
+    color: #2563eb;
+    margin-bottom: 25px;
+}
+
+.home-container h2 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.home-container p {
+    line-height: 2;
+    font-size: 17px;
+}
+
+
+/* Responsive Design */
+
+@media screen and (max-width: 480px) {
+
+    .container {
+        width: 95%;
+        padding: 25px 20px;
+    }
+
+    .container h1 {
+        font-size: 24px;
+    }
+
+    input {
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 15px;
+    }
+
+}

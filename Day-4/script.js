@@ -1,77 +1,92 @@
 
-// Student Information Management Application
+console.clear();
 
-// 1. JAVASCRIPT INTRODUCTION AND TOKENS
+function heading(title) {
+    console.log(
+        "%c========== " + title + " ==========",
+        "color: blue; font-size: 16px; font-weight: bold;"
+    );
+}
 
-// This is a comment
+function operation(name, before, after) {
+    console.log("%c" + name, "color: green; font-weight: bold;");
+    console.log("Before:", before);
+    console.log("After:", after);
+    console.log("------------------------------");
+}
+
+heading("JavaScript Introduction");
 
 console.log("Student Management Application");
 
-// Identifiers: name, age, student
-// Keywords: var, let, const
-// Literals: "Magbul", 21, true
-// Operators: +, -, *, =
-// Separators: (), {}, [], ;, ,
+console.log("Identifiers: name, age, student");
+console.log("Keywords: var, let, const");
+console.log("Literals: Magbul, 21, true");
+console.log("Operators: +, -, *, =");
+console.log("Separators: (), {}, [], ;, ,");
 
 let studentName = "Magbul";
 let age = 21;
 let course = "B.Tech IT";
 
-console.log("Name:", studentName);
+console.log("Student Name:", studentName);
 console.log("Age:", age);
 console.log("Course:", course);
 
 
-// 2. VARIABLES
+heading("Variables");
 
-// var example
 var college = "SRGEC";
-var college = "Gudlavalleru Engineering College"; // Redeclaration
-college = "SRGEC"; // Reassignment
+console.log("Original College:", college);
 
-console.log("College:", college);
+college = "Gudlavalleru Engineering College";
+console.log("After Reassignment:", college);
 
-// let example
+college = "SRGEC";
+console.log("Final College:", college);
+
 let marks = 85;
-marks = 90; // Reassignment
-console.log("Marks:", marks);
+console.log("Original Marks:", marks);
 
-// const example
+marks = 90;
+console.log("Updated Marks:", marks);
+
 const rollNumber = 101;
-// rollNumber = 102; // Error: Cannot reassign const
-
 console.log("Roll Number:", rollNumber);
 
-// Difference:
-// var - redeclaration and reassignment allowed
-// let - reassignment allowed, redeclaration not allowed
-// const - reassignment and redeclaration not allowed
+console.log("var: Redeclaration and reassignment allowed");
+console.log("let: Reassignment allowed, redeclaration not allowed");
+console.log("const: Redeclaration and reassignment not allowed");
 
 
-// 3. HOISTING
+heading("Hoisting");
 
-// var hoisting
-console.log(a); // undefined
+console.log("Before declaration, a =", a);
+
 var a = 10;
 
-// let hoisting
+console.log("After declaration, a =", a);
+
 try {
     console.log(b);
 } catch (error) {
-    console.log("Let variable cannot be accessed before declaration");
+    console.warn("Let Hoisting:", error.message);
 }
-let b = 20;
 
-// const hoisting
+let b = 20;
+console.log("After declaration, b =", b);
+
 try {
     console.log(c);
 } catch (error) {
-    console.log("Const variable cannot be accessed before declaration");
+    console.warn("Const Hoisting:", error.message);
 }
+
 const c = 30;
+console.log("After declaration, c =", c);
 
 
-// 4. DATA TYPES
+heading("JavaScript Data Types");
 
 let number = 100;
 let string = "JavaScript";
@@ -80,36 +95,36 @@ let undefinedValue;
 let nullValue = null;
 let bigNumber = 12345678901234567890n;
 let symbolValue = Symbol("student");
+
 let student = {
     name: "Magbul",
     age: 21,
     course: "B.Tech IT"
 };
 
-console.log("Number:", number, typeof number);
-console.log("String:", string, typeof string);
-console.log("Boolean:", boolean, typeof boolean);
-console.log("Undefined:", undefinedValue, typeof undefinedValue);
-console.log("Null:", nullValue, typeof nullValue);
-console.log("BigInt:", bigNumber, typeof bigNumber);
-console.log("Symbol:", symbolValue, typeof symbolValue);
-console.log("Object:", student, typeof student);
+console.table([
+    { Value: number, DataType: typeof number },
+    { Value: string, DataType: typeof string },
+    { Value: boolean, DataType: typeof boolean },
+    { Value: undefinedValue, DataType: typeof undefinedValue },
+    { Value: nullValue, DataType: typeof nullValue },
+    { Value: bigNumber.toString(), DataType: typeof bigNumber },
+    { Value: symbolValue.toString(), DataType: typeof symbolValue },
+    { Value: JSON.stringify(student), DataType: typeof student }
+]);
 
-// Note: typeof null returns object because of
-// a historical JavaScript behavior.
-
-
-// Display student details on webpage
+console.log("typeof null returns object due to historical JavaScript behavior.");
 
 document.getElementById("details").innerHTML =
     "Name: " + studentName +
     "<br>Age: " + age +
     "<br>Course: " + course +
     "<br>College: " + college +
-    "<br>Marks: " + marks;
+    "<br>Marks: " + marks +
+    "<br>Roll Number: " + rollNumber;
 
 
-// 5. ARRAYS
+heading("Array Operations");
 
 let students = [
     "Magbul",
@@ -124,81 +139,103 @@ let students = [
     "Sai"
 ];
 
-console.log("Original Array:", students);
+console.log("Original Array:");
+console.table(students);
 
-
-// push() - Add element at end
+let beforePush = [...students];
 students.push("Ramesh");
-console.log("After push:", students);
+operation("Push - Add element at end", beforePush, students);
 
-
-// pop() - Remove last element
+let beforePop = [...students];
 students.pop();
-console.log("After pop:", students);
+operation("Pop - Remove last element", beforePop, students);
 
-
-// shift() - Remove first element
+let beforeShift = [...students];
 students.shift();
-console.log("After shift:", students);
+operation("Shift - Remove first element", beforeShift, students);
 
-
-// unshift() - Add element at beginning
+let beforeUnshift = [...students];
 students.unshift("Magbul");
-console.log("After unshift:", students);
+operation("Unshift - Add element at beginning", beforeUnshift, students);
 
- 
+heading("Slice");
+
 let selectedStudents = students.slice(0, 3);
-console.log("Slice:", selectedStudents);
+console.log("Original Array:", students);
+console.log("Selected Students:", selectedStudents);
 
+heading("Splice");
 
+let beforeSplice = [...students];
 students.splice(2, 1, "Karthik");
-console.log("After splice:", students);
+operation("Splice - Replace an element", beforeSplice, students);
 
+heading("IndexOf");
 
 console.log("Index of Priya:", students.indexOf("Priya"));
 
+heading("Includes");
 
-console.log("Is Rahul available:", students.includes("Rahul"));
+console.log("Is Rahul available?", students.includes("Rahul"));
 
+heading("Join");
 
-console.log("Join:", students.join(", "));
+console.log("Joined Students:", students.join(", "));
 
+heading("Concat");
 
 let newStudents = ["Manoj", "Deepak"];
 let allStudents = students.concat(newStudents);
-console.log("Concat:", allStudents);
 
+console.log("Original Array:", students);
+console.log("New Array:", newStudents);
+console.log("Combined Array:", allStudents);
+
+heading("Reverse");
 
 let reverseStudents = [...students].reverse();
-console.log("Reverse:", reverseStudents);
 
+console.log("Original Array:", students);
+console.log("Reversed Array:", reverseStudents);
+
+heading("Sort");
 
 let sortedStudents = [...students].sort();
-console.log("Sort:", sortedStudents);
 
+console.log("Original Array:", students);
+console.log("Sorted Array:", sortedStudents);
 
-console.log("ForEach:");
-students.forEach(function(name) {
-    console.log(name);
+heading("ForEach");
+
+students.forEach(function(name, index) {
+    console.log("Index:", index, "Student:", name);
 });
 
+heading("Map");
 
-// map() - Convert names to uppercase
 let upperNames = students.map(function(name) {
     return name.toUpperCase();
 });
-console.log("Map:", upperNames);
 
+console.log("Original Names:", students);
+console.log("Uppercase Names:", upperNames);
+
+heading("Filter");
 
 let filteredNames = students.filter(function(name) {
     return name.length > 4;
 });
-console.log("Filter:", filteredNames);
+
+console.log("Students with more than 4 characters:", filteredNames);
+
+heading("Find");
 
 let foundStudent = students.find(function(name) {
     return name.startsWith("S");
 });
-console.log("Find:", foundStudent);
+
+console.log("First student whose name starts with S:", foundStudent);
+
 
 document.getElementById("students").innerHTML =
     students.join("<br>");
@@ -213,4 +250,6 @@ document.getElementById("types").innerHTML =
     "<br>Symbol: " + typeof symbolValue +
     "<br>Object: " + typeof student;
 
-console.log("Application Completed Successfully!");
+heading("Application Completed");
+
+console.log("All operations executed successfully!");
