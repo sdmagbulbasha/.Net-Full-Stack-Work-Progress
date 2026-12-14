@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #dbeafe;
+}
+
+h1 {
+  color: red;
+  text-align: center;
+  font-size: 45px;
+  padding: 40px;
+}
+
+h2 {
+  color: green;
+  text-align: center;
+}
+
+p {
+  color: blue;
+  text-align: center;
+  font-size: 22px;
+}
+
+button {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 25px;
+  background: navy;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
