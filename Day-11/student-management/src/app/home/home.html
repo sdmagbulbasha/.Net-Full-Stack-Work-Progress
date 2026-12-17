@@ -1,0 +1,150 @@
+<!-- Welcome Banner -->
+
+<div class="welcome-banner">
+
+    <p>STUDENT MANAGEMENT SYSTEM</p>
+
+    <h1>Welcome to EduTrack!</h1>
+
+    <p>
+        Explore student profiles and academic
+        departments in one place.
+    </p>
+
+    <a routerLink="/students" class="explore-btn">
+        Explore Students →
+    </a>
+
+</div>
+
+
+<!-- Dashboard Statistics -->
+
+<div class="statistics">
+
+    <div class="stat-card">
+        <span>👥</span>
+        <h2>{{ totalStudents }}</h2>
+        <p>Total Students</p>
+    </div>
+
+    <div class="stat-card">
+        <span>🏫</span>
+        <h2>{{ totalBranches }}</h2>
+        <p>Total Branches</p>
+    </div>
+
+    <div class="stat-card">
+        <span>🎓</span>
+        <h2>{{ finalYearStudents }}</h2>
+        <p>Final Year Students</p>
+    </div>
+
+    <div class="stat-card">
+        <span>📅</span>
+        <h2>2026</h2>
+        <p>Academic Year</p>
+    </div>
+
+</div>
+
+
+<!-- Academic Branches -->
+
+<h2 class="section-title">Academic Branches</h2>
+
+<div class="branches">
+
+    @for (branch of branches; track branch.code) {
+
+        <div class="branch-card">
+
+            <span class="branch-icon">
+                {{ branch.icon }}
+            </span>
+
+            <h2>{{ branch.code }}</h2>
+
+            <p>{{ branch.name }}</p>
+
+            <h3>
+                {{ getStudentCount(branch.code) }} Students
+            </h3>
+
+            <a routerLink="/students"
+               [queryParams]="{ department: branch.code }">
+
+                View Students →
+
+            </a>
+
+        </div>
+
+    }
+
+</div>
+
+
+<!-- Student Data Table -->
+
+<h2 class="section-title">Student Overview</h2>
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Profile</th>
+                <th>Roll Number</th>
+                <th>Student Name</th>
+                <th>Branch</th>
+                <th>Year</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @for (student of students; track student.id) {
+
+                <tr>
+
+                    <td>
+                        <img [src]="student.image"
+                             [alt]="student.name">
+                    </td>
+
+                    <td>{{ student.id }}</td>
+
+                    <td>{{ student.name }}</td>
+
+                    <td>
+                        <span class="department"
+                              [class]="student.department">
+
+                            {{ student.department }}
+
+                        </span>
+                    </td>
+
+                    <td>{{ student.year }}</td>
+
+                    <td>
+                        <a [routerLink]="['/students', student.id]"
+                           class="details-btn">
+
+                            View Details
+
+                        </a>
+                    </td>
+
+                </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

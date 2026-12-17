@@ -1,0 +1,68 @@
+<!-- Page Heading -->
+
+<div class="page-heading">
+
+    <h1>Student Directory</h1>
+
+    <p>
+        Explore student profiles and academic information.
+    </p>
+
+</div>
+
+
+<!-- Student Statistics -->
+
+<div class="statistics">
+
+    <div class="stat-card">
+        <span>👥</span>
+        <h2>{{ totalStudents }}</h2>
+        <p>Total Students</p>
+    </div>
+
+    <div class="stat-card cse">
+        <span>💻</span>
+        <h2>{{ cseStudents }}</h2>
+        <p>CSE Students</p>
+    </div>
+
+    <div class="stat-card ece">
+        <span>🔌</span>
+        <h2>{{ eceStudents }}</h2>
+        <p>ECE Students</p>
+    </div>
+
+    <div class="stat-card it">
+        <span>🌐</span>
+        <h2>{{ itStudents }}</h2>
+        <p>IT Students</p>
+    </div>
+
+</div>
+
+
+<!-- Student List Heading -->
+
+<div class="list-heading">
+
+    <h2>All Students</h2>
+
+    <p>{{ students.length }} students found</p>
+
+</div>
+
+
+<!-- Reusable Student Cards -->
+
+<div class="student-container">
+
+    @for (s of students; track s.id) {
+
+        <app-student-card
+            [student]="s">
+        </app-student-card>
+
+    }
+
+</div>

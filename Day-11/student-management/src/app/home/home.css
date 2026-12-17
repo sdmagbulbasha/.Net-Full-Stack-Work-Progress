@@ -1,0 +1,195 @@
+/* Welcome Banner */
+
+.welcome-banner {
+    background: linear-gradient(120deg, #172554, #2563eb);
+    color: white;
+    padding: 35px;
+    border-radius: 15px;
+}
+
+.welcome-banner h1 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.welcome-banner p {
+    color: #dbeafe;
+    line-height: 1.6;
+}
+
+.explore-btn {
+    display: inline-block;
+    background: white;
+    color: #172554;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+
+/* Statistics */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.stat-card span {
+    font-size: 28px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.stat-card p {
+    color: #64748b;
+    margin: 0;
+}
+
+
+/* Section Titles */
+
+.section-title {
+    margin-top: 35px;
+    margin-bottom: 20px;
+}
+
+
+/* Branch Cards */
+
+.branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.branch-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #2563eb;
+    transition: 0.3s;
+}
+
+.branch-card:nth-child(2) {
+    border-top-color: #059669;
+}
+
+.branch-card:nth-child(3) {
+    border-top-color: #7c3aed;
+}
+
+.branch-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #00000010;
+}
+
+.branch-icon {
+    font-size: 35px;
+}
+
+.branch-card p {
+    color: #64748b;
+    min-height: 40px;
+}
+
+.branch-card h3 {
+    color: #172554;
+}
+
+.branch-card a {
+    color: #2563eb;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+/* Student Table */
+
+.table-container {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    background: #eff6ff;
+    color: #172554;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+td img {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+/* Department Labels */
+
+.department {
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.CSE {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.ECE {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.IT {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+
+/* Details Button */
+
+.details-btn {
+    background: #2563eb;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.details-btn:hover {
+    background: #1d4ed8;
+}

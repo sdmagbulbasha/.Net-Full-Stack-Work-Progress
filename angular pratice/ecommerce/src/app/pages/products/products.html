@@ -1,0 +1,25 @@
+<h1>Product Details</h1>
+
+<div class="products">
+
+    @for (product of productDetails; track product.id) {
+
+        <div class="card">
+
+            <div class="card_header">
+                <img [src]="product.imageSrc" alt="Product Image">
+            </div>
+
+            <div class="card-body">
+                <h2>Name: {{product.name}}</h2>
+
+                <h3>Price: {{product.price}}</h3>
+
+                <p>Description: {{product.description}}</p>
+            </div>
+
+        </div>
+
+    }
+
+</div>

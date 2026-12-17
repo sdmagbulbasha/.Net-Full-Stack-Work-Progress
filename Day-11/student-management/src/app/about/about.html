@@ -1,0 +1,107 @@
+<!-- About Banner -->
+
+<div class="about-banner">
+
+    <span>🏫</span>
+
+    <h1>About Our Institution</h1>
+
+    <p>
+        Empowering students through education
+        and technology.
+    </p>
+
+</div>
+
+<!-- College Information -->
+
+<div class="college-info">
+
+    <h2>
+        Seshadri Rao Gudlavalleru Engineering College
+    </h2>
+
+    <p class="location">
+        📍 Gudlavalleru, Andhra Pradesh
+    </p>
+
+    <p>
+        Our institution focuses on technical education,
+        innovation, practical learning and professional
+        development.
+    </p>
+
+    <p>
+        EduTrack is a student management application
+        designed to access student profiles and
+        academic department information easily.
+    </p>
+
+</div>
+
+<!-- Vision and Mission -->
+
+<div class="vision-mission">
+
+    <div class="info-card">
+
+        <span>👁️</span>
+
+        <h2>Our Vision</h2>
+
+        <p>
+            To develop skilled, innovative and
+            responsible professionals.
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <span>🎯</span>
+
+        <h2>Our Mission</h2>
+
+        <p>
+            To encourage practical learning,
+            technical knowledge and academic excellence.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- Academic Departments -->
+
+<h2 class="section-title">
+    Academic Departments
+</h2>
+
+<div class="department-container">
+
+    @for (branch of branches; track branch.code) {
+
+        <div class="department-card">
+
+            <span class="branch-icon">
+                {{ branch.icon }}
+            </span>
+
+            <h2>{{ branch.code }}</h2>
+
+            <h3>{{ branch.name }}</h3>
+
+            <p>{{ branch.description }}</p>
+
+            <a routerLink="/students"
+               [queryParams]="{ department: branch.code }">
+
+                View Students →
+
+            </a>
+
+        </div>
+
+    }
+
+</div>

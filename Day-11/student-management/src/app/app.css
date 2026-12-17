@@ -1,0 +1,39 @@
+.dashboard {
+    min-height: 100vh;
+}
+
+.main-content {
+    margin-left: 230px;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #f8fafc;
+}
+
+.topbar {
+    background-color: white;
+    padding: 20px 30px;
+    border-bottom: 1px solid #e2e8f0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: #64748b;
+    font-size: 14px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #172554;
+    font-weight: bold;
+}
+
+.page-content {
+    flex: 1;
+    padding: 30px;
+}
