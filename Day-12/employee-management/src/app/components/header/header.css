@@ -1,0 +1,152 @@
+.main-navbar {
+  min-height: 78px;
+  background: #17243c;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 5%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  gap: 20px;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: #3157d5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.brand-details h4 {
+  color: white;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.brand-details small {
+  color: #aab6ca;
+  font-size: 11px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-link-custom {
+  text-decoration: none;
+  color: #c4cede;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.nav-link-custom:hover,
+.nav-link-custom.active {
+  background: #293b5c;
+  color: white;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 1px solid #40506b;
+  padding-left: 18px;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #dce5ff;
+  color: #3157d5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-email {
+  font-size: 12px;
+  color: white;
+}
+
+.user-role {
+  font-size: 10px;
+  color: #aab6ca;
+  margin-top: 3px;
+}
+
+.logout-button {
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-button:hover {
+  background: #b52a37;
+}
+
+.guest-label {
+  color: #dce5ff;
+  font-size: 14px;
+}
+
+@media (max-width: 850px) {
+  .main-navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navbar-right {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .user-info {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-details h4 {
+    font-size: 17px;
+  }
+
+  .brand-details small {
+    font-size: 9px;
+  }
+
+  .user-email {
+    font-size: 10px;
+  }
+}

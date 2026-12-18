@@ -1,0 +1,180 @@
+/* GLOBAL RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --primary: #3157d5;
+  --primary-dark: #2443ad;
+  --sidebar: #17243c;
+  --background: #f4f6fb;
+  --surface: #ffffff;
+  --text: #202b3c;
+  --muted: #7b8495;
+  --border: #e8ebf2;
+  --success: #16a36a;
+  --danger: #dc3545;
+  --warning: #f0a526;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 650;
+  color: var(--text);
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* BOOTSTRAP CONTAINER */
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  padding-top: 25px;
+  padding-bottom: 30px;
+}
+
+/* CARDS */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(25, 42, 70, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(25, 42, 70, 0.09);
+}
+
+/* FORMS */
+
+.form-control,
+.form-select {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px 13px;
+  font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.12);
+}
+
+/* BUTTONS */
+
+.btn {
+  border-radius: 9px;
+  padding: 9px 17px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* TABLES */
+
+.table {
+  vertical-align: middle;
+}
+
+.table th {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table td {
+  font-size: 14px;
+}
+
+/* ALERTS AND BADGES */
+
+.alert {
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.badge {
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 35px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  .card {
+    border-radius: 11px;
+  }
+
+  .btn {
+    padding: 8px 12px;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .container {
+    padding: 10px;
+  }
+
+  .btn {
+    font-size: 12px;
+  }
+}

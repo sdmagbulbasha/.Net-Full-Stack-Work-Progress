@@ -1,0 +1,110 @@
+<div class="admin-page">
+
+  <!-- Page Heading -->
+  <div class="dashboard-heading">
+    <div>
+      <span class="page-label">OVERVIEW</span>
+      <h2>Admin Dashboard</h2>
+      <p>Welcome back! Here's your workforce overview.</p>
+    </div>
+
+    <a routerLink="/admin/employees" class="manage-button">
+      + Manage Employees
+    </a>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card primary-card">
+      <div class="stat-icon">👥</div>
+      <span>Total Employees</span>
+      <h2>{{ totalEmployees }}</h2>
+      <small>Registered employees</small>
+    </div>
+
+    <div class="stat-card green-card">
+      <div class="stat-icon">💻</div>
+      <span>IT Department</span>
+      <h2>{{ itEmployees }}</h2>
+      <small>IT employees</small>
+    </div>
+
+    <div class="stat-card orange-card">
+      <div class="stat-icon">🤝</div>
+      <span>HR Department</span>
+      <h2>{{ hrEmployees }}</h2>
+      <small>HR employees</small>
+    </div>
+
+    <div class="stat-card purple-card">
+      <div class="stat-icon">💰</div>
+      <span>Finance Department</span>
+      <h2>{{ financeEmployees }}</h2>
+      <small>Finance employees</small>
+    </div>
+
+  </div>
+
+  <!-- Department Overview -->
+  <div class="dashboard-content">
+
+    <div class="content-card">
+
+      <div class="section-heading">
+        <div>
+          <h4>Department Overview</h4>
+          <p>Employee distribution across departments</p>
+        </div>
+      </div>
+
+      <div *ngFor="let department of departmentStats" class="department-row">
+
+        <div class="department-info">
+          <strong>{{ department.name }}</strong>
+          <span>{{ department.count }} employees</span>
+        </div>
+
+        <div class="progress-track">
+          <div
+            class="progress-fill"
+            [style.width.%]="getPercentage(department.count)"
+            [style.background]="department.color">
+          </div>
+        </div>
+
+        <small>{{ getPercentage(department.count) | number:'1.0-0' }}%</small>
+
+      </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="content-card quick-actions">
+
+      <h4>Quick Actions</h4>
+      <p>Manage your workforce easily.</p>
+
+      <a routerLink="/admin/employees" class="action-link">
+        <span>👥</span>
+        <div>
+          <strong>Manage Employees</strong>
+          <small>View and update employee records</small>
+        </div>
+        <span>→</span>
+      </a>
+
+      <a routerLink="/admin/employees" class="action-link">
+        <span>➕</span>
+        <div>
+          <strong>Add Employee</strong>
+          <small>Register a new employee</small>
+        </div>
+        <span>→</span>
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

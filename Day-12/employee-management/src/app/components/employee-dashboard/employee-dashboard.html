@@ -1,0 +1,171 @@
+<div class="employee-dashboard">
+
+  <!-- Welcome Section -->
+  <div class="employee-welcome">
+
+    <div>
+      <span class="welcome-label">EMPLOYEE PORTAL</span>
+
+      <h2>
+        Welcome back, {{ employee?.name || 'Employee' }}!
+      </h2>
+
+      <p>Here's an overview of your profile and daily activities.</p>
+    </div>
+
+    <div class="welcome-icon">👋</div>
+
+  </div>
+
+  <!-- Profile -->
+  <div *ngIf="employee; else profileNotFound" class="profile-card">
+
+    <div class="profile-top">
+
+      <div class="profile-avatar">
+        {{ employee.name.charAt(0).toUpperCase() }}
+      </div>
+
+      <div>
+        <h3>{{ employee.name }}</h3>
+        <p>{{ employee.department }} Department</p>
+        <span class="employee-role">EMPLOYEE</span>
+      </div>
+
+    </div>
+
+    <div class="profile-details">
+
+      <div>
+        <span>Employee ID</span>
+        <strong>#{{ employee.id }}</strong>
+      </div>
+
+      <div>
+        <span>Email Address</span>
+        <strong>{{ employee.email }}</strong>
+      </div>
+
+      <div>
+        <span>Department</span>
+        <strong>{{ employee.department }}</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <ng-template #profileNotFound>
+    <div class="alert alert-warning">
+      Employee profile not found. Please contact the administrator.
+    </div>
+  </ng-template>
+
+  <!-- Task Statistics -->
+  <h4 class="section-title">My Task Overview</h4>
+
+  <div class="task-stats">
+
+    <div class="task-stat-card">
+      <span class="task-stat-icon">📋</span>
+      <p>Total Tasks</p>
+      <h2>{{ tasks.length }}</h2>
+    </div>
+
+    <div class="task-stat-card completed">
+      <span class="task-stat-icon">✅</span>
+      <p>Completed</p>
+      <h2>{{ completedTasks }}</h2>
+    </div>
+
+    <div class="task-stat-card progress">
+      <span class="task-stat-icon">⏳</span>
+      <p>In Progress</p>
+      <h2>{{ inProgressTasks }}</h2>
+    </div>
+
+    <div class="task-stat-card pending">
+      <span class="task-stat-icon">📌</span>
+      <p>Pending</p>
+      <h2>{{ pendingTasks }}</h2>
+    </div>
+
+  </div>
+
+  <!-- Task Progress -->
+  <div class="task-progress-card">
+
+    <div class="progress-heading">
+      <h4>Overall Task Progress</h4>
+      <strong>{{ taskProgress | number:'1.0-0' }}%</strong>
+    </div>
+
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="taskProgress">
+      </div>
+    </div>
+
+    <p>{{ completedTasks }} out of {{ tasks.length }} tasks completed</p>
+
+  </div>
+
+  <!-- Task List -->
+  <div class="task-list-card">
+
+    <div class="task-list-heading">
+
+      <div>
+        <h4>My Tasks</h4>
+        <p>Track your assigned activities.</p>
+      </div>
+
+      <button
+        class="toggle-button"
+        (click)="showTasks = !showTasks">
+
+        {{ showTasks ? 'Hide Tasks' : 'Show Tasks' }}
+
+      </button>
+
+    </div>
+
+    <div *ngIf="showTasks">
+
+      <div *ngFor="let task of tasks" class="task-item">
+
+        <div class="task-icon">📝</div>
+
+        <div class="task-information">
+          <strong>{{ task.title }}</strong>
+
+          <div [ngSwitch]="task.status">
+
+            <span *ngSwitchCase="'Completed'" class="status completed-status">
+              Completed
+            </span>
+
+            <span *ngSwitchCase="'Pending'" class="status pending-status">
+              Pending
+            </span>
+
+            <span *ngSwitchCase="'In Progress'" class="status progress-status">
+              In Progress
+            </span>
+
+            <span *ngSwitchDefault class="status">
+              Unknown
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

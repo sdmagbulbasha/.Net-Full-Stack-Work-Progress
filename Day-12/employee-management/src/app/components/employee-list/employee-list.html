@@ -1,0 +1,204 @@
+<div class="employee-page">
+
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <div>
+      <span class="page-label">WORKFORCE</span>
+      <h2>Employee Management</h2>
+      <p>Manage, search and organize your employees.</p>
+    </div>
+
+    <div class="employee-total">
+      <span>Total Employees</span>
+      <strong>{{ employees.length }}</strong>
+    </div>
+  </div>
+
+  <!-- Success and Error Messages -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+
+  <!-- Employee Form -->
+  <div class="employee-form-card">
+
+    <div class="form-heading">
+      <div>
+        <h4>
+          {{ editingEmployeeId === null ? 'Add New Employee' : 'Edit Employee' }}
+        </h4>
+        <p>Enter employee information below.</p>
+      </div>
+
+      <span class="form-icon">👤</span>
+    </div>
+
+    <div class="form-grid">
+
+      <div>
+        <label>Employee Name</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter employee name"
+          [(ngModel)]="newEmployee.name">
+      </div>
+
+      <div>
+        <label>Email Address</label>
+        <input
+          type="email"
+          class="form-control"
+          placeholder="Enter employee email"
+          [(ngModel)]="newEmployee.email">
+      </div>
+
+      <div>
+        <label>Department</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter department"
+          [(ngModel)]="newEmployee.department">
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+
+      <button
+        *ngIf="editingEmployeeId === null"
+        class="primary-action"
+        (click)="addEmployee()">
+        + Add Employee
+      </button>
+
+      <div *ngIf="editingEmployeeId !== null">
+
+        <button
+          class="primary-action me-2"
+          (click)="updateEmployee()">
+          Update Employee
+        </button>
+
+        <button
+          class="cancel-action"
+          (click)="resetForm()">
+          Cancel
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Employee Table Card -->
+  <div class="employee-table-card">
+
+    <div class="table-heading">
+      <div>
+        <h4>All Employees</h4>
+        <p>Employee records and information</p>
+      </div>
+    </div>
+
+    <!-- Search and Sort -->
+    <div class="table-controls">
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input
+          type="text"
+          placeholder="Search employees..."
+          [(ngModel)]="searchText">
+      </div>
+
+      <select class="form-select sort-select" [(ngModel)]="sortBy">
+        <option value="name">Sort by Name</option>
+        <option value="email">Sort by Email</option>
+        <option value="department">Sort by Department</option>
+      </select>
+
+    </div>
+
+    <!-- Employee Table -->
+    <div class="table-responsive">
+
+      <table class="employee-table">
+
+        <thead>
+          <tr>
+            <th>EMPLOYEE ID</th>
+            <th>EMPLOYEE</th>
+            <th>EMAIL ADDRESS</th>
+            <th>DEPARTMENT</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let employee of filteredEmployees">
+
+            <td>#{{ employee.id }}</td>
+
+            <td>
+              <div class="employee-name-cell">
+
+                <div class="employee-avatar">
+                  {{ employee.name.charAt(0).toUpperCase() }}
+                </div>
+
+                <strong>{{ employee.name }}</strong>
+
+              </div>
+            </td>
+
+            <td>{{ employee.email }}</td>
+
+            <td>
+              <span class="department-badge">
+                {{ employee.department }}
+              </span>
+            </td>
+
+            <td>
+              <button
+                class="edit-button"
+                (click)="editEmployee(employee)">
+                Edit
+              </button>
+
+              <button
+                class="delete-button"
+                (click)="deleteEmployee(employee.id)">
+                Delete
+              </button>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredEmployees.length === 0">
+            <td colspan="5" class="empty-message">
+              No employees found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="table-footer">
+      Showing {{ filteredEmployees.length }} of {{ employees.length }} employees
+    </div>
+
+  </div>
+
+</div>
