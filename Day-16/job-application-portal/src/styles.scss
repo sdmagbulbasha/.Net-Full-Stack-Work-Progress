@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#14213d;--muted:#69758c;--brand:#4355db;--canvas:#f4f6fb;--line:#e5e9f2}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:'DM Sans',sans-serif}
+h1,h2,h3,h4,.navbar-brand{font-family:'Manrope',sans-serif}a{text-decoration:none}
+.btn-primary{background:var(--brand);border-color:var(--brand)}.btn-primary:hover{background:#2939b7;border-color:#2939b7}
+.form-control,.form-select{min-height:46px;border-color:#dce2ee;border-radius:10px}
+.form-control:focus,.form-select:focus{border-color:#8792f0;box-shadow:0 0 0 .2rem #4355db20}
+.form-label{font-weight:600;color:#34415a}.card{border:1px solid var(--line);border-radius:18px}
+.section-card{padding:1.5rem;background:#fff}.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:1.35rem}
+.section-number{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#eef0ff;color:var(--brand);font-weight:800}
+.section-title{font-weight:800;margin:0}.section-subtitle,.muted{color:var(--muted)}
+.page-shell{min-height:calc(100vh - 72px)}.invalid-feedback{display:block}
